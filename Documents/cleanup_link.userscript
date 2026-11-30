@@ -1,0 +1,63 @@
+// ==UserScript==
+// @name         Link Cleanup
+// @namespace    http://tampermonkey.net/
+// @version      2026-11-30
+// @description  Clear chatgpt reference from links on click
+// @author       You
+// @match        https://chatgpt.com/*
+// @icon         https://www.google.com/s2/favicons?sz=64&domain=chatgpt.com
+// @grant        none
+// @run-at       document-start
+// ==/UserScript==
+
+(function() {
+    'use strict';
+
+    const TRACKING_PARAMS = [
+        'utm_source',
+        'utm_medium',
+        'utm_campaign',
+        'utm_term',
+        'utm_content'
+    ];
+
+    function cleanUrl(rawUrl) {
+        try {
+            const url = new URL(rawUrl, location.href);
+            let changed = false;
+            TRACKING_PARAMS.forEach(p => {
+                if (url.searchParams.has(p)) {
+                    url.searchParams.delete(p);
+                    changed = true;
+                }
+            });
+            return changed ? url.toString() : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    // Left click (button 0) and middle click (button 1)
+    function onClick(e) {
+        if (e.button !== 0 && e.button !== 1) return;
+        const a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+
+        const cleaned = cleanUrl(a.getAttribute('href'));
+        if (!cleaned) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        // Respect the link's own target, plus modifier keys / middle-click
+        if (e.button === 1 || a.target === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey) {
+            window.open(cleaned, '_blank', 'noopener');
+        } else {
+            window.location.href = cleaned;
+        }
+    }
+
+    // 'click' fires for left click, 'auxclick' fires for middle click
+    document.addEventListener('click', onClick, true);
+    document.addEventListener('auxclick', onClick, true);
+})();
