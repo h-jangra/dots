@@ -1,0 +1,70 @@
+.hsl {
+  --bg:    hsl(250 16% 8%);
+  --gray0: hsl(250 15% 11%);
+  --gray1: hsl(252 14% 15%);
+  --gray2: hsl(253 13% 19%);
+  --gray3: hsl(254 12% 25%);
+  --gray4: hsl(255 10% 33%);
+  --gray5: hsl(255  9% 43%);
+  --gray6: hsl(255  9% 54%);
+  --gray7: hsl(257 10% 65%);
+  --gray8: hsl(258 13% 76%);
+  --gray9: hsl(260 17% 84%);
+  --gray10:hsl(265 20% 90%);
+  --fg:    hsl(267 22% 94%);
+
+  --brand:  hsl(268 44% 76%);
+  --lbrand: hsl(270 50% 85%);
+
+  --red:    hsl(352 60% 68%);
+  --lred:   hsl(352 62% 80%);
+  --orange: hsl(27  53% 65%);
+  --yellow: hsl(42  54% 70%);
+  --green:  hsl(122 32% 64%);
+  --lgreen: hsl(110 36% 76%);
+  --cyan:   hsl(172 32% 65%);
+  --lcyan:  hsl(168 38% 78%);
+  --blue:   hsl(214 44% 70%);
+  --lblue:  hsl(214 48% 82%);
+}
+
+.hex {
+  --bg:     #121118;
+  --gray0:  #191820;
+  --gray1:  #23212C;
+  --gray2:  #2D2A37;
+  --gray3:  #3C3847;
+  --gray4:  #504C5D;
+  --gray5:  #696478;
+  --gray6:  #847F94;
+  --gray7:  #A29DAF;
+  --gray8:  #BFBACA;
+  --gray9:  #D4CFDD;
+  --gray10: #E5E0EB;
+  --fg:     #EFECF3;
+
+  --brand:  #C0A7DD;
+  --lbrand: #D9C6EC;
+
+  --red:    #DE7C89;
+  --lred:   #ECACB5;
+  --orange: #D5A176;
+  --yellow: #DCC389;
+  --green:  #86C188;
+  --lgreen: #B3D8AC;
+  --cyan:   #89C2BB;
+  --lcyan:  #B2DCD4;
+  --blue:   #91AED4;
+  --lblue:  #BBCEE7;
+}
+
+.thumbnail {
+  --bg:     #121118;
+  --surface:#2D2A37;
+  --lilac:  #C0A7DD;
+  --cream:  #EFECF3;
+  --blue:   #91AED4;
+  --sage:   #86C188;
+  --orange: #D5A176;
+  --rose:   #DE7C89;
+}
