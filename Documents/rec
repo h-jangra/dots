@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PIDFILE="$HOME/.cache/rec.pid"
+AUDIOPIDFILE="$HOME/.cache/rec-audio.pid"
+OUTDIR="$HOME/Videos/recordings"
+AUDIO_GAIN="10dB"
+
+mkdir -p "$OUTDIR"
+
+# Stop recording
+if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
+    kill -INT "$(cat "$PIDFILE")" 2>/dev/null || true
+    while kill -0 "$(cat "$PIDFILE")" 2>/dev/null; do sleep 0.1; done
+    [ -f "$AUDIOPIDFILE" ] && kill -INT "$(cat "$AUDIOPIDFILE")" 2>/dev/null || true
+    while [ -f "$AUDIOPIDFILE" ] && kill -0 "$(cat "$AUDIOPIDFILE")" 2>/dev/null; do sleep 0.1; done
+    rm -f "$PIDFILE" "$AUDIOPIDFILE"
+
+    VIDEO_FILE=$(sed -n '1p' "$OUTDIR/.current_session" 2>/dev/null || true)
+    AUDIO_RAW=$(sed -n '2p' "$OUTDIR/.current_session" 2>/dev/null || true)
+
+    if [ -n "$VIDEO_FILE" ] && [ -f "$VIDEO_FILE" ] && [ -n "$AUDIO_RAW" ] && [ -f "$AUDIO_RAW" ]; then
+        MERGED="${VIDEO_FILE%.mp4}_merged.mp4"
+        if ffmpeg -hide_banner -loglevel error \
+            -i "$VIDEO_FILE" -i "$AUDIO_RAW" \
+            -c:v copy -af "volume=$AUDIO_GAIN" \
+            -c:a aac -b:a 192k -movflags +faststart \
+            "$MERGED" >/dev/null 2>&1; then
+            rm -f "$AUDIO_RAW" "$VIDEO_FILE"
+            mv "$MERGED" "$VIDEO_FILE"
+            ACTION=$(notify-send -u normal -t 5000 --action="open=Open folder" \
+                "⏹ Stopped: $(basename "$VIDEO_FILE")" 2>/dev/null || true)
+            [ "$ACTION" = "open" ] && xdg-open "$OUTDIR" >/dev/null 2>&1 &
+        else
+            notify-send -u normal -t 3000 "⏹ Merge failed"
+        fi
+    fi
+
+    rm -f "$OUTDIR/.current_session"
+    exit 0
+fi
+
+# Start recording
+OUTFILE="$OUTDIR/rec_$(date +%Y%m%d_%H%M%S).mp4"
+AUDIO_RAW="$OUTDIR/.audio_$$.wav"
+printf '%s\n%s\n' "$OUTFILE" "$AUDIO_RAW" > "$OUTDIR/.current_session"
+
+ffmpeg -hide_banner -loglevel error -f pulse -i default \
+    -c:a pcm_s16le -ar 48000 -ac 2 "$AUDIO_RAW" >/dev/null 2>&1 &
+echo $! > "$AUDIOPIDFILE"
+
+gpu-screen-recorder -w screen -f 60 -fm cfr -o "$OUTFILE" >/dev/null 2>&1 &
+echo $! > "$PIDFILE"
+
+notify-send -u normal -t 100 "⏺ Recording"
