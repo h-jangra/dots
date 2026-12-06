@@ -1,10 +1,14 @@
-export PATH="$HOME/.local/bin:$HOME/bin:$HOME/.npm-global/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.npm-global/bin:$PATH"
 
 HISTSIZE=100000
 HISTFILESIZE=100000
 HISTCONTROL=ignoredups:erasedups
 shopt -s autocd cdspell checkwinsize histappend
 
+export EDITOR=nvim
+export VISUAL=nvim
+
+alias tree='eza --tree'
 alias l='eza -1'
 alias ls='eza --icons=auto'
 alias ll='eza -lh --icons=auto --git'
@@ -31,3 +35,10 @@ eval "$(zoxide init bash)"
     . /usr/share/bash-completion/bash_completion
 
 source /usr/share/ghost/ghost.sh
+
+# opencode
+export PATH=/home/hj/.opencode/bin:$PATH
+
+# proto
+export PROTO_HOME="$HOME/.proto";
+export PATH="$PROTO_HOME/shims:$PROTO_HOME/bin:$PATH";
