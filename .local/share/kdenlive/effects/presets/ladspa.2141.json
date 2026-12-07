@@ -1,0 +1,193 @@
+[
+    {
+        "bgm-mix": [
+            {
+                "DisplayName": "Gain",
+                "in": 0,
+                "max": 20,
+                "min": -50,
+                "name": "7",
+                "opacity": true,
+                "out": 8467,
+                "type": 0,
+                "value": 0
+            },
+            {
+                "DisplayName": "<u><b>Band 8</b></u> Freq",
+                "in": 0,
+                "max": 20000,
+                "min": 10000,
+                "name": "15",
+                "opacity": true,
+                "out": 8467,
+                "type": 0,
+                "value": 15000
+            },
+            {
+                "DisplayName": "Gain",
+                "in": 0,
+                "max": 20,
+                "min": -50,
+                "name": "6",
+                "opacity": true,
+                "out": 8467,
+                "type": 0,
+                "value": -4
+            },
+            {
+                "DisplayName": "Gain",
+                "in": 0,
+                "max": 20,
+                "min": -50,
+                "name": "0",
+                "opacity": true,
+                "out": 8467,
+                "type": 0,
+                "value": -4
+            },
+            {
+                "DisplayName": "<u><b>Band 6</b></u> Freq",
+                "in": 0,
+                "max": 9000,
+                "min": 3000,
+                "name": "13",
+                "opacity": true,
+                "out": 8467,
+                "type": 0,
+                "value": 6000
+            },
+            {
+                "DisplayName": "<u><b>Band 2</b></u> Freq",
+                "in": 0,
+                "max": 500,
+                "min": 100,
+                "name": "9",
+                "opacity": true,
+                "out": 8467,
+                "type": 0,
+                "value": 200
+            },
+            {
+                "DisplayName": "<u><b>Band 7</b></u> Freq",
+                "in": 0,
+                "max": 18000,
+                "min": 6000,
+                "name": "14",
+                "opacity": true,
+                "out": 8467,
+                "type": 0,
+                "value": 12000
+            },
+            {
+                "DisplayName": "Gain",
+                "in": 0,
+                "max": 20,
+                "min": -50,
+                "name": "3",
+                "opacity": true,
+                "out": 8467,
+                "type": 0,
+                "value": -12
+            },
+            {
+                "DisplayName": "<u><b>Band 3</b></u> Freq",
+                "in": 0,
+                "max": 1000,
+                "min": 200,
+                "name": "10",
+                "opacity": true,
+                "out": 8467,
+                "type": 0,
+                "value": 400
+            },
+            {
+                "DisplayName": "Dry/Wet",
+                "in": 0,
+                "max": 1,
+                "min": 0,
+                "name": "wetness",
+                "opacity": true,
+                "out": 8467,
+                "type": 0,
+                "value": 1
+            },
+            {
+                "DisplayName": "Gain",
+                "in": 0,
+                "max": 20,
+                "min": -50,
+                "name": "2",
+                "opacity": true,
+                "out": 8467,
+                "type": 0,
+                "value": -8
+            },
+            {
+                "DisplayName": "<u><b>Band 4</b></u> Freq",
+                "in": 0,
+                "max": 2800,
+                "min": 400,
+                "name": "11",
+                "opacity": true,
+                "out": 8467,
+                "type": 0,
+                "value": 1000
+            },
+            {
+                "DisplayName": "Gain",
+                "in": 0,
+                "max": 20,
+                "min": -50,
+                "name": "1",
+                "opacity": true,
+                "out": 8467,
+                "type": 0,
+                "value": 0
+            },
+            {
+                "DisplayName": "Gain",
+                "in": 0,
+                "max": 20,
+                "min": -50,
+                "name": "5",
+                "opacity": true,
+                "out": 8467,
+                "type": 0,
+                "value": -8
+            },
+            {
+                "DisplayName": "<u><b>Band 1</b></u> Freq",
+                "in": 0,
+                "max": 280,
+                "min": 40,
+                "name": "8",
+                "opacity": true,
+                "out": 8467,
+                "type": 0,
+                "value": 100
+            },
+            {
+                "DisplayName": "<u><b>Band 5</b></u> Freq",
+                "in": 0,
+                "max": 5000,
+                "min": 1000,
+                "name": "12",
+                "opacity": true,
+                "out": 8467,
+                "type": 0,
+                "value": 3000
+            },
+            {
+                "DisplayName": "Gain",
+                "in": 0,
+                "max": 20,
+                "min": -50,
+                "name": "4",
+                "opacity": true,
+                "out": 8467,
+                "type": 0,
+                "value": -4
+            }
+        ]
+    }
+]
